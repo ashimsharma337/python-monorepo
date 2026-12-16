@@ -1,0 +1,29 @@
+
+[project]
+name = "devtools-mcp"
+version = "0.1.0"
+description = "A Python MCP server demonstrating stdio, SSE, and Streamable HTTP."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.2,<3"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24"
+]
+
+[project.scripts]
+devtools-mcp = "devtools_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
